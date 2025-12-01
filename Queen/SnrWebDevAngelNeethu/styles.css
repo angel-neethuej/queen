@@ -1,0 +1,292 @@
+/*Please feel free to edit any code in this file */
+html {
+  height: 100%;
+}
+/* added style to the body, with bg image and font-style */
+body {
+  background-image: url("images/p6.jpeg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  color: #000;
+  width: 95%;
+  margin: 2rem;
+}
+
+/* The schedule-container div contains the day title and the selection box to choose the to and from times; I used the card style to maximize the space available on the screen.  */
+
+#schedule-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-direction: row;
+  align-items: baseline;
+
+  div {
+    background-image: linear-gradient(to bottom, #fff, #70e1e136);
+    border: 0 solid #fbfcff;
+    border-radius: 0.5rem;
+    line-height: 24px;
+    text-align: center;
+    box-shadow: -6px 8px 10px rgba(81, 41, 10, 0.1),
+      0px 2px 2px rgba(81, 41, 10, 0.2);
+    height: 10rem;
+    width: 24rem;
+    margin-top: 2rem;
+    margin-right: 1rem;
+  }
+}
+
+/* this style modifies the default style which is applied to the select box by the browser */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 30%;
+  font-size: 1rem;
+  padding: 0.3em 0.9em 0.3em 0.8em;
+  background-color: #fff;
+  border: 1px solid #ffffff;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+/* Button style for the submit button */
+button {
+  background-color: #000;
+  border: 1px solid #000;
+  border-radius: 4px;
+  box-shadow: #fff 4px 4px 0 0, #000 4px 4px 0 1px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0 5px 10px 0;
+  width: 50%;
+  position: relative;
+  margin-top: 2rem;
+  left: 25%;
+}
+
+button:focus {
+  text-decoration: none;
+}
+
+button:hover {
+  text-decoration: none;
+}
+
+button:active {
+  box-shadow: rgba(0, 0, 0, 0.125) 0 3px 5px inset;
+  outline: 0;
+}
+
+button:not([disabled]):active {
+  box-shadow: #fff 2px 2px 0 0, #000 2px 2px 0 1px;
+  transform: translate(2px, 2px);
+}
+
+@media (min-width: 768px) {
+  button {
+    padding: 12px 50px;
+  }
+}
+
+/* Style for the heading */
+h2 {
+  text-align: center;
+  padding-bottom: 5px;
+  padding-top: 5px;
+  position: relative;
+  background-color: #ffffff7d;
+  font-size: 34px;
+}
+
+h2:before {
+  width: 28px;
+  height: 5px;
+  display: block;
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  margin-left: -14px;
+  background-color: #b80000;
+}
+h2:after {
+  width: 100px;
+  height: 1px;
+  display: block;
+  content: "";
+  position: relative;
+  margin-top: 12px;
+  left: 50%;
+  margin-left: -50px;
+  background-color: #b80000;
+}
+
+h4 {
+  font-size: 26px;
+  font-family: "Lobster Two", sans-serif;
+}
+
+#confirmation-screen {
+  background-color: #70e1e136;
+  width: 48%;
+  left: 25%;
+  position: relative;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.info-icon {
+  font-size: 25px;
+  margin-right: 6px;
+}
+
+#validation-message {
+  width: 48%;
+  left: 25%;
+  position: relative;
+  font-size: small;
+  font-style: italic;
+  color: red;
+  animation: blinker 2s linear infinite;
+  display: none;
+  margin-top: 5px;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* style for warning symbol */
+
+.hide {
+  display: none !important;
+}
+
+.warn,
+.warn::before,
+.warn::after {
+  position: relative;
+}
+
+.warn {
+  font-size: 20px;
+  color: transparent;
+}
+
+.warn.warning {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  bottom: 5.5rem;
+  right: -1.3rem;
+}
+
+.warn.warning::before {
+  content: "";
+  display: block;
+  top: -0.08em;
+  border: transparent 0.6em solid;
+  border-bottom-color: #b80100;
+  border-bottom-width: 1em;
+  border-top-width: 0;
+}
+
+.warn.warning::after {
+  display: block;
+  position: absolute;
+  top: 0em;
+  left: 0;
+  width: 100%;
+  content: "!";
+  font-size: 0.65em;
+  font-weight: bold;
+  color: white;
+}
+
+/*  style for the animation after the form submit */
+#drawing_canvas {
+  position: absolute;
+  width: 512px;
+  height: 512px;
+  top: 51px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  right: 0;
+  pointer-events: none;
+}
+
+/* style for the success toaster */
+#snackbar {
+  visibility: hidden;
+  min-width: 250px;
+  margin-left: -125px;
+  background-color: #0ad185;
+  color: #fff;
+  text-align: center;
+  border-radius: 2px;
+  padding: 16px;
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: 30px;
+}
+
+#snackbar.show {
+  visibility: visible;
+  -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+/* Animations to fade the snackbar in and out */
+@-webkit-keyframes fadein {
+  from {
+    bottom: 0;
+    opacity: 0;
+  }
+  to {
+    bottom: 30px;
+    opacity: 1;
+  }
+}
+
+@keyframes fadein {
+  from {
+    bottom: 0;
+    opacity: 0;
+  }
+  to {
+    bottom: 30px;
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes fadeout {
+  from {
+    bottom: 30px;
+    opacity: 1;
+  }
+  to {
+    bottom: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeout {
+  from {
+    bottom: 30px;
+    opacity: 1;
+  }
+  to {
+    bottom: 0;
+    opacity: 0;
+  }
+}

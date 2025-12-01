@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster+Two&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" type="text/css" href="./styles.css" />
+    <title>Study Time Prototype</title>
+  </head>
+  <body>
+    <div id="snackbar">Success!! Your availability has been saved.</div>
+
+    <!-- Please do not edit any code between this and the next comment -->
+    <h2>Select your study time availability for each day</h2>
+    <form id="time-form">
+      <div id="time-selection-form">
+        <div id="schedule-container"></div>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+    <!-- Please do not edit any code between this and the previous comment -->
+    <canvas id="drawing_canvas"></canvas>
+    <div id="confirmation-screen">
+      <span class="info-icon">&#9432;</span>
+
+      <span id="availability"
+        >Total hours available for study:
+        <span id="total-hours">0.00</span> hours
+      </span>
+    </div>
+    <span id="validation-message">
+      <span class="blink"
+        >This week's total availability hours is less than 15.</span
+      >
+    </span>
+
+    <script src="script.js"></script>
+    <!-- this animation is taken from https://codepen.io/chriscoyier/pen/yLGGoO -->
+    <script src="animation.js"></script>
+    <script>
+      function animate() {
+        initDrawingCanvas();
+        requestAnimationFrame(loop);
+      }
+    </script>
+  </body>
+</html>
